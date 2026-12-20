@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3932">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Brew</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-title" content="Daily Brew">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html,body{height:100%} body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #F2F0EB; color: #1E3932; }
+  .card { max-width: 560px; margin: 0 auto; min-height: 100dvh; background: #F2F0EB; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; } @media(min-width:600px){body{background:#E9E4D8}.card{min-height:calc(100dvh - 32px);margin:16px auto;border-radius:18px;box-shadow:0 8px 32px rgba(30,57,50,.18)}}
+  header { background: #1E3932; color: #fff; text-align: center; padding: 18px 16px 14px; }
+  header .greet { color: #CBA258; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+  header h1 { font-size: 30px; font-weight: 800; margin-top: 2px; }
+  main { padding: 8px 20px 18px; }
+  .cat { display: flex; align-items: center; gap: 8px; margin: 16px 0 6px; }
+  .cat .tile { width: 24px; height: 24px; border-radius: 7px; background: #00704A; color: #fff; display: flex; align-items: center; justify-content: center; flex:none } .cat .tile svg{width:15px;height:15px}
+  .cat .label { font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .cat .dots { flex: 1; border-top: 2px dotted #C9C2B4; }
+  .row { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 15px; }
+  .row.bad { background: #F9E3E0; border-radius: 6px; padding: 3px 8px; margin: 0 -8px; }
+  .name { font-weight: 700; white-space: nowrap; text-transform: capitalize; } .detail,.status{text-transform:capitalize}
+  .detail { color: #6B6252; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spacer { flex: 1; }
+  .status { font-weight: 800; white-space: nowrap; }
+  .num, .up, .ok { color: #00704A; }
+  .down { color: #A3261C; }
+  .tag { background: #EFE6D2; color: #7A5A1E; border-radius: 5px; padding: 2px 8px; font-size: 13px; }
+  .tag.bad { background: #C0392B; color: #fff; }
+  .unread { color: #9A937F; font-style: italic; font-weight: 600; }
+  .stale-dot { color: #B9B09A; font-size: 8px; align-self: center; }
+  .locked .blur { filter: blur(6px); opacity: .55; }
+  .msg { text-align: center; padding: 40px 20px; color: #6B6252; }
+  footer { text-align: center; color: #9A937F; font-size: 12px; padding: 0 0 22px; }
+</style></head>
+<body>
+<div class="card locked" id="card">
+  <header><div class="greet"><span id="greet">Daily Brew</span></div><h1>Your Daily Brew</h1></header>
+  <main id="main"><div class="msg">Loading…</div></main>
+</div>
+<footer id="foot"></footer>
+<script>
+const CATS = ["Finance","Utilities","Entertainment","Shopping","Travel","Others"];
+const token = location.hash.replace(/^#/, "").trim();
+const card = document.getElementById("card");
+let taps = [], unlockedUntil = 0, lockTimer = null;
+
+function setLocked(locked) {
+  card.classList.toggle("locked", locked);
+  if (!locked) {
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => setLocked(true), 30000);
+  }
+}
+card.addEventListener("click", () => {
+  const now = Date.now();
+  if (now < unlockedUntil) { unlockedUntil = 0; taps = []; setLocked(true); return; }
+  taps = taps.filter(t => now - t < 20000);
+  taps.push(now);
+  if (taps.length >= 4) { taps = []; unlockedUntil = now + 30000; setLocked(false); }
+});
+
+const ICONS = {
+ Finance:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5 10 2.7 10 7 0 2.2-2.2 3.7-5 3.7-2.6 0-4.4-1-5.2-2.4"/></svg>',
+ Utilities:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+ Entertainment:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>',
+ Shopping:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>',
+ Travel:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8.5-5V3.8a1.3 1.3 0 0 0-2.6 0v4.7L1.4 13.5v2l8.5-2.6v5l-2.4 1.7v1.6l3.7-1 3.7 1v-1.6l-2.4-1.7v-5l8.5 2.6z"/></svg>',
+ Others:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9 2.9-6z"/></svg>'
+};
+function tc(str){return str.replace(/([A-Z]+)([A-Z][a-z])/g,"$1 $2").replace(/([a-z])([A-Z])/g,"$1 $2").split(/\s+/).map(w=>{
+  if(/^[A-Z]{2,4}$/.test(w.replace(/[^A-Za-z]/g,""))) return w;
+  return w.replace(/(?<![0-9])[A-Za-z]+/g,m=>m.length===1?m:m[0].toUpperCase()+m.slice(1).toLowerCase());
+}).join(" ");}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function load() {
+  const main = document.getElementById("main");
+  if (!token) { main.innerHTML = '<div class="msg">Open your private Daily Brew link (with the part after #) to see your report.</div>'; return; }
+  try {
+    const res = await fetch("feed.enc", { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const raw = Uint8Array.from(atob((await res.text()).trim()), c => c.charCodeAt(0));
+    const keyData = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+    const key = await crypto.subtle.importKey("raw", keyData, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12));
+    render(new TextDecoder().decode(plain));
+  } catch (e) {
+    main.innerHTML = '<div class="msg">Could not load the report. Check your private link.</div>';
+  }
+}
+
+function render(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const head = (lines[0] || "").split("|").map(s => s.trim());
+  const items = [];
+  for (const line of lines.slice(1)) {
+    if (line === "END") continue;
+    const f = line.split("|").map(s => s.trim());
+    if (f.length < 5) continue;
+    items.push({ category: f[0], name: f[1], detail: f[2], status: f[3], kind: f[4].toLowerCase(), checked: f[5] || null });
+  }
+  items.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category) ||
+    (a.kind === "bad" ? 0 : 1) - (b.kind === "bad" ? 0 : 1));
+
+  const now = new Date();
+  const greet = now.getHours() < 12 ? "Good Morning" : now.getHours() < 17 ? "Good Afternoon" : "Good Evening";
+  document.getElementById("greet").textContent = greet + " · " +
+    now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+
+  let html = "", lastCat = null;
+  for (const it of items) {
+    if (it.category !== lastCat) {
+      lastCat = it.category;
+      html += '<div class="cat"><div class="tile">' + (ICONS[it.category]||ICONS.Others) + '</div><div class="label">' +
+        esc(it.category) + '</div><div class="dots"></div></div>';
+    }
+    const dot = it.checked && it.checked !== today ? '<span class="stale-dot">●</span>' : "";
+    let status;
+    if (it.kind === "unread") status = '<span class="status unread">Not checked</span>';
+    else if (it.kind === "info" || it.kind === "bad") status = '<span class="status tag ' + it.kind + ' blur">' + esc(tc(it.status)) + "</span>";
+    else if (it.kind === "ok") status = '<span class="status ok blur">✓ ' + esc(tc(it.status)) + "</span>";
+    else status = '<span class="status ' + it.kind + ' blur">' + esc(tc(it.status)) + "</span>";
+    html += '<div class="row' + (it.kind === "bad" ? " bad" : "") + '">' + dot +
+      '<span class="name blur">' + esc(tc(it.name)) + '</span>' +
+      '<span class="detail blur">' + esc(tc(it.detail)) + '</span><span class="spacer"></span>' + status + "</div>";
+  }
+  document.getElementById("main").innerHTML = html || '<div class="msg">No items in the latest report.</div>';
+  if (head[1]) document.getElementById("foot").textContent = "Report " + head[1] + " " + (head[2] || "");
+}
+load();
+setInterval(load, 60 * 60 * 1000);
+</script>
+</body></html>
