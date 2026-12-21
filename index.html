@@ -12,36 +12,36 @@
   * { box-sizing: border-box; margin: 0; }
   html,body{height:100%}
   body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color:#fff; background:
-    radial-gradient(420px 300px at 85% 8%, rgba(163,230,53,.55), transparent 60%),
-    radial-gradient(520px 420px at 8% 92%, rgba(101,163,13,.35), transparent 60%),
-    linear-gradient(160deg,#2a3324 0%,#171c14 45%,#0e120c 100%); background-attachment:fixed; }
+    radial-gradient(420px 300px at 85% 8%, rgba(214,178,128,.28), transparent 60%),
+    radial-gradient(520px 420px at 8% 92%, rgba(120,130,140,.22), transparent 60%),
+    linear-gradient(160deg,#33302b 0%,#211f1c 45%,#141312 100%); background-attachment:fixed; }
   .card { max-width:560px; margin:0 auto; min-height:100dvh; cursor:pointer; user-select:none; -webkit-user-select:none;
     background:rgba(255,255,255,.08); backdrop-filter:blur(22px) saturate(1.4); -webkit-backdrop-filter:blur(22px) saturate(1.4);
     border-left:1px solid rgba(255,255,255,.18); border-right:1px solid rgba(255,255,255,.18); }
   @media(min-width:600px){.card{min-height:calc(100dvh - 32px);margin:16px auto;border-radius:28px;border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.45)}}
-  header { padding:22px 20px 6px; }
+  header { padding:14px 18px 2px; }
   .brand{display:flex;align-items:center;gap:12px}
-  .logo{width:46px;height:46px;border-radius:50%;background:#a3e635;color:#1a2e05;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex:none;box-shadow:0 4px 18px rgba(163,230,53,.45)}
-  header h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .logo{width:36px;height:36px;border-radius:50%;background:#d9e6c3;color:#1a2e05;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex:none;}
+  header h1{font-size:20px;font-weight:800;letter-spacing:-.01em}
   header .greet{color:rgba(255,255,255,.72);font-size:13px;margin-top:1px}
   .search{margin:16px 0 4px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 14px}
   .search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:15px;font-family:inherit;min-width:0}
   .search input::placeholder{color:rgba(255,255,255,.65)}
-  .count{background:#a3e635;color:#1a2e05;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px}
-  main{padding:6px 14px 18px}
-  .cat{display:flex;align-items:center;gap:8px;margin:18px 6px 8px}
-  .cat .tile{width:24px;height:24px;border-radius:8px;background:rgba(163,230,53,.18);color:#bef264;display:flex;align-items:center;justify-content:center;flex:none}
+  .count{background:#d9e6c3;color:#1a2e05;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px}
+  main{padding:2px 12px 10px}
+  .cat{display:flex;align-items:center;gap:8px;margin:7px 6px 3px}
+  .cat .tile{width:20px;height:20px;border-radius:8px;background:rgba(255,255,255,.14);color:#e6efdb;display:flex;align-items:center;justify-content:center;flex:none}
   .cat .tile svg{width:15px;height:15px}
   .cat .label{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78)}
   .cat .dots{flex:1;border-top:1px solid rgba(255,255,255,.14)}
-  .row{display:flex;align-items:center;gap:10px;padding:9px 14px;margin:5px 0;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);font-size:15px}
+  .row{display:flex;align-items:center;gap:8px;padding:3px 12px;margin:2px 0;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);font-size:13.5px}
   .row.bad{background:rgba(220,38,38,.22);border-color:rgba(248,113,113,.4)}
   .texts{display:flex;flex-direction:column;min-width:0}
   .name{font-weight:700;white-space:nowrap;text-transform:capitalize}
-  .detail{color:rgba(255,255,255,.66);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize}
+  .detail{color:rgba(255,255,255,.72);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize}
   .spacer{flex:1}
-  .status{font-weight:800;white-space:nowrap;font-size:13px;border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);text-transform:capitalize}
-  .num,.up,.ok{color:#bef264}
+  .status{font-weight:700;white-space:nowrap;font-size:12px;border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);text-transform:capitalize}
+  .num,.up,.ok{color:#e6efdb}
   .down{color:#fca5a5}
   .tag{color:#fde68a}
   .tag.bad{background:#dc2626;color:#fff}
@@ -54,7 +54,7 @@
 <body>
 <div class="card locked" id="card">
   <header><div class="brand"><div class="logo">✓</div><div><h1>Your Daily Brew</h1><div class="greet"><span id="greet">Daily Brew</span></div></div></div>
-<div class="search"><span>⌕</span><input id="q" type="search" placeholder="Search Accounts" aria-label="Search Accounts"><span class="count" id="count"></span></div></header>
+</header>
   <main id="main"><div class="msg">Loading…</div></main>
 </div>
 <footer id="foot"></footer>
@@ -147,11 +147,9 @@ function render(text) {
   }
   document.getElementById("main").innerHTML = html || '<div class="msg">No items in the latest report.</div>';
   if (head[1]) document.getElementById("foot").textContent = "Report " + head[1] + " " + (head[2] || "");
-  document.getElementById("count").textContent = items.length;
+  
 }
 const q=document.getElementById("q");
-q.addEventListener("click",e=>e.stopPropagation());
-q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".row").forEach(r=>{r.style.display=!v||r.dataset.search.includes(v)?"":"none";});});
 load();
 setInterval(load, 60 * 60 * 1000);
 </script>
